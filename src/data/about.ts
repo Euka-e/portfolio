@@ -1,4 +1,4 @@
-type LocalizedText = {
+export type LocalizedText = {
   es: string;
   en: string;
 };
@@ -75,20 +75,59 @@ export const aboutSections = [
       },
     ],
   },
-  {
-    title: { es: "Idiomas", en: "Languages" },
-    items: [
-      { es: "Español nativo.", en: "Spanish — native." },
-      { es: "Inglés B2 — Cambridge English: First (FCE).", en: "English B2 — Cambridge English: First (FCE)." },
-    ],
-  },
 ] as const satisfies readonly AboutSection[];
 
+export const languagesSection = {
+  title: { es: "Idiomas", en: "Languages" },
+  items: [
+    { es: "Español nativo.", en: "Spanish - native." },
+    { es: "Inglés B2 - Cambridge English: First (FCE).", en: "English B2 - Cambridge English: First (FCE)." },
+  ],
+} as const satisfies AboutSection;
+
+export type Certification = {
+  title: string;
+  issuer: string;
+  date: string;
+  credentialUrl?: string;
+};
+
 export const certifications = [
-  { title: "Reactive Architecture Foundations", issuer: "IBM", date: "Nov 2026" },
-  { title: "Design Thinking Professional Certification (DTPC®)", issuer: "CertiProf", date: "Feb 2025" },
-  { title: "JavaScript", issuer: "freeCodeCamp", date: "Nov 2026" },
-  { title: "Node.js (Intermediate)", issuer: "HackerRank Campus Club, FCDS", date: "Nov 2026" },
+  {
+    title: "Lightbend Reactive Architecture: Advanced",
+    issuer: "IBM",
+    date: "Dec 2026",
+    credentialUrl: "https://www.credly.com/badges/dff1b97f-d51f-4d8f-9c93-2b41626049dd/public_url",
+  },
+  {
+    title: "Reactive Architecture Foundations",
+    issuer: "IBM",
+    date: "Nov 2026",
+    credentialUrl: "https://www.credly.com/badges/9ea28702-5d40-4783-b853-df4c97050e9a/public_url",
+  },
   { title: "Claude Academy: Claude Code in Action", issuer: "Anthropic", date: "Nov 2026" },
-  { title: "Claude Academy: Building Effective Human-Agent Teams (beta)", issuer: "Anthropic", date: "Nov 2026" },
-] as const;
+  {
+    title: "Node.js (Intermediate)",
+    issuer: "HackerRank",
+    date: "Nov 2026",
+    credentialUrl: "https://www.hackerrank.com/certificates/9d5ca8b3d92e",
+  },
+  {
+    title: "React (Basic)",
+    issuer: "HackerRank",
+    date: "Nov 2026",
+    credentialUrl: "https://www.hackerrank.com/certificates/4c914e820d23",
+  },
+  {
+    title: "JavaScript Essentials 2",
+    issuer: "Cisco Networking Academy",
+    date: "Nov 2026",
+    credentialUrl: "https://www.credly.com/badges/47c2676f-554b-46b1-988b-4ab096a7a6a1/public_url",
+  },
+] as const satisfies readonly Certification[];
+
+export const certificationsMore = {
+  href: "https://www.linkedin.com/in/eric-diaz-euka/details/certifications/",
+  label: { es: "Ver todas las certificaciones en LinkedIn", en: "See all certifications on LinkedIn" },
+  count: 5,
+} as const;
